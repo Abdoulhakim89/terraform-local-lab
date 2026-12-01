@@ -22,11 +22,11 @@ run_terraform(){
 
 backend_config_cleanup(){
 	echo -e "\nRemote backend setup found. Cleaning up..."
-	sed -i "$(($INSERTION_LINE +1)),$((INSERTION_LENGTH + INSERTION_LINE))d" main.copy.tf
+	sed -i "$(($INSERTION_LINE +1)),$((INSERTION_LENGTH + INSERTION_LINE))d" main.tf
 }
 
 add_s3_backend_setup(){
-	cat backend.txt | sed  -i "${INSERTION_LINE}r /dev/stdin" main.copy.tf
+	cat backend.txt | sed  -i "${INSERTION_LINE}r /dev/stdin" main.tf
 }
 
 # Run floci start to check if it exists
@@ -59,7 +59,7 @@ fi
 
 # Setting up terraform S3 Backend
 
-if sed -n '3p' main.copy.tf | grep -qw "backend" ; then
+if sed -n '3p' main.tf | grep -qw "backend" ; then
 	backend_config_cleanup
 fi
 
